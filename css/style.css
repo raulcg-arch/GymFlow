@@ -89,3 +89,38 @@ button:hover{
     transform:scale(1.03);
 
 }
+.logo{
+
+    width:150px;
+
+    display:block;
+
+    margin:auto;
+
+    margin-bottom:20px;
+
+}
+
+.saludo{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:white;
+
+}
+
+.descripcion{
+
+    color:#bdbdbd;
+
+    margin-bottom:25px;
+
+}
+
+#chat{
+
+    margin-top:25px;
+
+}
