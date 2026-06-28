@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Jungle Fitness</title>
+    <title>GymFlow</title>
 
     <link rel="stylesheet" href="css/style.css">
 
@@ -14,58 +14,107 @@
 
 <body>
 
-    <div class="app">
+<div class="app">
 
-      <div class="app">
+    <!-- =========================
+            HEADER
+    ========================== -->
 
-    <img src="assets/img/logo.png" class="logo">
+    <header class="header">
 
-    <h1>Jungle Fitness</h1>
+        <img src="assets/img/logo.png" class="logo" alt="Jungle Fitness">
 
-    <p class="saludo">
+        <div>
 
-        Hola 👋
+            <h1>Jungle Fitness</h1>
 
-    </p>
+            <p class="estado">
 
-    <p class="descripcion">
+                🟢 JungleBot Online
 
-        Soy JungleBot.<br>
+            </p>
 
-        ¿En qué puedo ayudarte?
+        </div>
 
-    </p>
+    </header>
 
-    <button id="btnMembresia">
 
-        💪 Mi membresía
+    <!-- =========================
+              CHAT
+    ========================== -->
 
-    </button>
+    <main id="chat" class="chat">
 
-    <button id="btnHorarios">
+        <div class="mensaje bot">
 
-        🕒 Horarios
+            🤖 <strong>JungleBot</strong>
 
-    </button>
+            <br><br>
 
-    <button id="btnCostos">
+            Hola 👋
 
-        💰 Planes y costos
+            <br>
 
-    </button>
+            Bienvenido a Jungle Fitness.
 
-    <button id="btnPromos">
+            <br><br>
 
-        🎉 Promociones
+            Estoy listo para ayudarte.
 
-    </button>
+        </div>
 
-    <div id="chat"></div>
+    </main>
+
+
+    <!-- =========================
+             FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="quick-actions">
+
+            <button id="btnMembresia">
+                💪
+            </button>
+
+            <button id="btnHorarios">
+                🕒
+            </button>
+
+            <button id="btnCostos">
+                💰
+            </button>
+
+            <button id="btnPromos">
+                🎉
+            </button>
+
+        </div>
+
+        <div class="input-chat">
+
+            <input
+                id="mensaje"
+                type="text"
+                placeholder="Escribe un mensaje...">
+
+            <button id="btnEnviar">
+
+                ➤
+
+            </button>
+
+        </div>
+
+    </footer>
 
 </div>
+
 <script src="js/api.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/app.js"></script>
+
 </body>
 
 </html>

@@ -1,20 +1,40 @@
+/*==================================
+        VARIABLES
+==================================*/
+
+:root{
+
+    --bg:#121212;
+    --surface:#1F1F1F;
+    --card:#2B2B2B;
+    --primary:#F4B400;
+    --text:#FFFFFF;
+    --text-secondary:#BDBDBD;
+    --online:#59ff7d;
+
+    --radius:18px;
+
+}
+
+/*==================================
+        RESET
+==================================*/
+
 *{
 
     margin:0;
-
     padding:0;
-
     box-sizing:border-box;
 
 }
 
 body{
 
-    background:#111;
+    background:linear-gradient(to bottom,#101010,#1a1a1a,#101010);
 
     font-family:Arial, Helvetica, sans-serif;
 
-    color:white;
+    color:var(--text);
 
     display:flex;
 
@@ -22,124 +42,446 @@ body{
 
     align-items:center;
 
-    height:100vh;
+    min-height:100vh;
 
 }
+
+/*==================================
+        APP
+==================================*/
 
 .app{
 
-    width:400px;
+    width:420px;
 
-    background:#1d1d1d;
+    height:92vh;
 
-    border-radius:15px;
+    background:var(--surface);
 
-    padding:30px;
+    border-radius:28px;
 
-    box-shadow:0px 0px 20px rgba(0,0,0,.5);
+    overflow:hidden;
 
-}
+    display:flex;
 
-h1{
+    flex-direction:column;
 
-    text-align:center;
-
-    margin-bottom:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,.55);
 
 }
 
-p{
+/*==================================
+        HEADER
+==================================*/
 
-    text-align:center;
+.header{
 
-    color:#bdbdbd;
+    display:flex;
 
-    margin-bottom:30px;
+    align-items:center;
+
+    gap:20px;
+
+    padding:22px;
+
+    border-bottom:1px solid #333;
 
 }
 
-button{
+.logo{
 
-    width:100%;
+    width:100px;
+    height:auto;
+    object-fit:contain;
 
-    padding:15px;
+}
 
-    margin-bottom:15px;
+.header h1{
 
-    background:#f4b400;
+    font-size:2rem;
+
+    margin:0;
+
+    line-height:1.1;
+
+}
+
+.estado{
+
+    color:#57F287;
+
+    font-size:.95rem;
+
+    margin-top:8px;
+
+    font-weight:600;
+
+}
+
+/*==================================
+        CHAT
+==================================*/
+
+.chat{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:24px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.chat::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.chat::-webkit-scrollbar-thumb{
+
+    background:#333;
+
+    border-radius:20px;
+
+}
+
+/*==================================
+        MENSAJES
+==================================*/
+
+.mensaje{
+
+    max-width:85%;
+
+    padding:16px;
+
+    margin-bottom:18px;
+
+    border-radius:16px;
+
+    animation:aparecer .25s ease;
+
+    line-height:1.6;
+
+}
+
+.bot{
+
+    background:#313131;
+
+}
+
+.usuario{
+
+    background:var(--primary);
 
     color:black;
 
-    font-size:17px;
+    margin-left:auto;
 
     font-weight:bold;
 
-    border:none;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    transition:.25s;
-
 }
 
-button:hover{
+/*==================================
+        TARJETAS
+==================================*/
 
-    transform:scale(1.03);
-
-}
-.logo{
-
-    width:150px;
-
-    display:block;
-
-    margin:auto;
-
-    margin-bottom:20px;
-
-}
-
-.saludo{
-
-    font-size:22px;
-
-    font-weight:bold;
-
-    color:white;
-
-}
-
-.descripcion{
-
-    color:#bdbdbd;
-
-    margin-bottom:25px;
-
-}
-
-#chat{
-
-    margin-top:25px;
-
-}
 .tarjeta{
 
-    background:#2a2a2a;
+    background:#2A2A2A;
 
-    border-left:5px solid #f4b400;
+    border-left:5px solid var(--primary);
 
-    margin-top:15px;
+    border-radius:16px;
 
-    padding:15px;
+    padding:20px;
 
-    border-radius:8px;
+    margin-top:18px;
+
+    animation: aparecer .35s ease;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.25);
 
 }
 
 .tarjeta h3{
 
-    margin-bottom:8px;
+    margin-bottom:15px;
+
+    font-size:1.5rem;
+
+}
+
+.tarjeta p{
+
+    margin:10px 0;
+
+    text-align:left;
+
+    color:#E5E5E5;
+
+}
+
+/*==================================
+        FOOTER
+==================================*/
+
+.footer{
+
+    padding:16px;
+
+    border-top:1px solid #343434;
+
+    background:#1b1b1b;
+
+}
+
+/*==================================
+        QUICK ACTIONS
+==================================*/
+
+.quick-actions{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:15px;
+
+}
+
+.quick-actions button{
+
+    flex:1;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+        180deg,
+        #FFC107,
+        #F4B400
+    );
+
+    font-size:1.4rem;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:
+
+        0 5px 15px rgba(0,0,0,.30);
+
+}
+
+.quick-actions button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.quick-actions button:active{
+
+    transform:scale(.96);
+
+}
+
+/*==================================
+        INPUT
+==================================*/
+
+.input-chat{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.input-chat input{
+
+    flex:1;
+
+    background:#303030;
+
+    border:none;
+
+    border-radius:15px;
+
+    color:white;
+
+    padding:15px;
+
+    outline:none;
+
+}
+
+.input-chat button{
+
+    width:60px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:var(--primary);
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.input-chat button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.input-chat button:active{
+
+    transform:scale(.95);
+
+}
+
+/*==================================
+        ANIMACIONES
+==================================*/
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+/*==========================
+LOADER DEL BOT
+===========================*/
+
+.loader{
+
+    background:#303030;
+
+    display:inline-flex;
+
+    gap:8px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    margin-top:15px;
+
+    width:90px;
+
+}
+
+.loader span{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:white;
+
+    animation: escribir 1s infinite;
+
+}
+
+.loader span:nth-child(2){
+
+    animation-delay:.2s;
+
+}
+
+.loader span:nth-child(3){
+
+    animation-delay:.4s;
+
+}
+
+@keyframes escribir{
+
+    0%{
+
+        transform:translateY(0);
+
+        opacity:.4;
+
+    }
+
+    50%{
+
+        transform:translateY(-5px);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+        opacity:.4;
+
+    }
+
+}
+.membresia{
+
+    background:linear-gradient(
+        180deg,
+        #2F2F2F,
+        #242424
+    );
+
+}
+
+.badge{
+
+    display:inline-block;
+
+    background:#F4B400;
+
+    color:#111;
+
+    font-weight:bold;
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    margin-bottom:15px;
+
+    font-size:.85rem;
+
+    letter-spacing:.8px;
 
 }
